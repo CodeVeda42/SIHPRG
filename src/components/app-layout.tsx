@@ -18,6 +18,9 @@ import { Input } from '@/components/ui/input';
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { UserNav } from '@/components/user-nav';
@@ -82,15 +85,20 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   <span className="sr-only">Toggle navigation menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="flex flex-col">
-                 <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
-                    <Link href="/" className="flex items-center gap-2 font-semibold">
-                        <Logo className="h-6 w-6 text-primary" />
-                        <span className="font-headline">EduNav</span>
-                    </Link>
+              <SheetContent side="left" className="flex flex-col p-0">
+                 <SheetHeader className="border-b p-4">
+                    <SheetTitle asChild>
+                        <Link href="/" className="flex items-center gap-2 font-semibold text-left">
+                            <Logo className="h-6 w-6 text-primary" />
+                            <span className="font-headline">EduNav</span>
+                        </Link>
+                    </SheetTitle>
+                    <SheetDescription className="sr-only">Main navigation menu</SheetDescription>
+                 </SheetHeader>
+                <div className="p-4">
+                    {isClient && <MainNav isCollapsed={false} />}
                 </div>
-                {isClient && <MainNav isCollapsed={false} />}
-                <div className="mt-auto p-4">
+                <div className="mt-auto p-4 border-t">
                   <Card>
                     <CardHeader className="p-2 pt-0 md:p-4">
                       <CardTitle className="font-headline">Need Help?</CardTitle>
