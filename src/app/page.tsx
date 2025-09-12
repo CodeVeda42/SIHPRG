@@ -75,7 +75,7 @@ export default function LandingPage() {
 
           <div className="container relative z-10 mx-auto px-4 text-center md:px-6">
             <h1 className="animate-fade-in-up text-4xl font-bold tracking-tighter text-foreground sm:text-5xl md:text-7xl font-headline [animation-delay:0.2s]">
-              Find Your Future, Today.
+              Where Ambition Meets Opportunity.
             </h1>
             <p className="animate-fade-in-up mx-auto mt-6 max-w-[700px] text-muted-foreground md:text-xl [animation-delay:0.4s]">
               EduNav is your one-stop personalized career and education advisor. We empower students to choose the right stream, course, and college for a successful future.
