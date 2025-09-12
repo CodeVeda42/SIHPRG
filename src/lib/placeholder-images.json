@@ -1,3 +1,47 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "quiz-hero",
+      "description": "A student thoughtfully taking a quiz on a tablet.",
+      "imageUrl": "https://picsum.photos/seed/quiz1/600/400",
+      "imageHint": "student quiz"
+    },
+    {
+      "id": "recommendation-hero",
+      "description": "A vibrant visual of branching career paths and opportunities.",
+      "imageUrl": "https://picsum.photos/seed/rec2/600/400",
+      "imageHint": "career path"
+    },
+    {
+      "id": "colleges-hero",
+      "description": "A beautiful photo of a government college campus.",
+      "imageUrl": "https://picsum.photos/seed/college3/600/400",
+      "imageHint": "college campus"
+    },
+    {
+      "id": "roadmap-hero",
+      "description": "A winding road disappearing into a bright horizon, symbolizing a career journey.",
+      "imageUrl": "https://picsum.photos/seed/roadmap4/600/400",
+      "imageHint": "journey road"
+    },
+    {
+      "id": "timeline-hero",
+      "description": "A calendar with important dates circled.",
+      "imageUrl": "https://picsum.photos/seed/timeline5/600/400",
+      "imageHint": "calendar dates"
+    },
+    {
+      "id": "profile-hero",
+      "description": "A person updating their profile on a laptop.",
+      "imageUrl": "https://picsum.photos/seed/profile6/600/400",
+      "imageHint": "user profile"
+    },
+    {
+        "id": "landing-hero",
+        "description": "A diverse group of students looking optimistically towards the future.",
+        "imageUrl": "https://picsum.photos/seed/landing7/1200/800",
+        "imageHint": "students future"
+    }
+  ]
 }
