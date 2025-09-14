@@ -31,7 +31,7 @@ const profileSchema = z.object({
   currentClass: z.string().min(1, { message: 'Please select your class.' }),
 });
 
-const defaultProfile: Omit<UserProfile, 'academicInterests' | 'careerGoals'> = {
+const defaultProfile: UserProfile = {
   name: 'John Doe',
   age: 17,
   gender: 'Male',
@@ -57,7 +57,16 @@ export function ProfileForm() {
   }, [form]);
 
   function onSubmit(data: z.infer<typeof profileSchema>) {
-    localStorage.setItem('userProfile', JSON.stringify(data));
+    // Preserve existing extra fields if they exist
+    const savedProfile = localStorage.getItem('userProfile');
+    const existingProfile = savedProfile ? JSON.parse(savedProfile) : {};
+    
+    const updatedProfile = {
+        ...existingProfile,
+        ...data,
+    };
+
+    localStorage.setItem('userProfile', JSON.stringify(updatedProfile));
     toast({
       title: 'Profile Updated',
       description: 'Your information has been saved successfully.',
@@ -102,7 +111,7 @@ export function ProfileForm() {
             render={({ field }) => (
                 <FormItem>
                 <FormLabel>Gender</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value}>
                     <FormControl>
                     <SelectTrigger>
                         <SelectValue placeholder="Select gender" />
@@ -126,7 +135,7 @@ export function ProfileForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Class/Year</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
+              <Select onValueChange={field.onChange} value={field.value} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
                     <SelectValue placeholder="Select your class" />
