@@ -15,6 +15,7 @@ import {
     User,
 } from 'firebase/auth';
 import { app } from '@/lib/firebase';
+import { useRouter } from 'next/navigation';
 
 const auth = getAuth(app);
 
@@ -41,13 +42,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const signOut = async () => {
         await firebaseSignOut(auth);
+        setUser(null);
     };
 
     const value = { user, loading, signOut };
 
     return (
         <AuthContext.Provider value={value}>
-            {!loading && children}
+            {children}
         </AuthContext.Provider>
     );
 };

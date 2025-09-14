@@ -59,10 +59,10 @@ export default function LandingPage() {
             </Link>
             <nav className="flex items-center gap-2">
             <Button variant="ghost" asChild>
-                <Link href="/dashboard">Log In</Link>
+                <Link href="/login">Log In</Link>
             </Button>
             <Button asChild>
-                <Link href="/dashboard">Get Started <ArrowRight className="ml-2" /></Link>
+                <Link href="/login">Get Started <ArrowRight className="ml-2" /></Link>
             </Button>
             </nav>
         </div>
@@ -82,7 +82,7 @@ export default function LandingPage() {
             </p>
             <div className="animate-fade-in-up mt-8 [animation-delay:0.6s]">
               <Button size="lg" asChild>
-                <Link href="/dashboard">
+                <Link href="/login">
                     Start Your Journey
                     <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
