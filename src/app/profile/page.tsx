@@ -1,6 +1,5 @@
 import AppLayout from '@/components/app-layout';
 import { ProfileForm } from '@/components/profile/profile-form';
-import { LearningRecommendations } from '@/components/profile/learning-recommendations';
 import {
   Card,
   CardContent,
@@ -8,7 +7,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 
 export default function ProfilePage() {
   return (
@@ -23,8 +21,8 @@ export default function ProfilePage() {
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-1">
+        <div className="grid gap-8">
+          <div className="lg:col-span-2">
             <Card>
               <CardHeader>
                 <CardTitle className="font-headline">Your Details</CardTitle>
@@ -35,19 +33,6 @@ export default function ProfilePage() {
               <CardContent>
                 <ProfileForm />
               </CardContent>
-            </Card>
-          </div>
-          <div className="lg:col-span-2">
-             <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline">Personalized Learning</CardTitle>
-                    <CardDescription>
-                        Free e-books and courses based on your goals.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <LearningRecommendations />
-                </CardContent>
             </Card>
           </div>
         </div>
