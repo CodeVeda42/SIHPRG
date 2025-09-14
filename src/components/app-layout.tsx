@@ -58,21 +58,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <div className="flex-1">
               {isClient && <MainNav isCollapsed={false} />}
             </div>
-            <div className="mt-auto p-4">
-              <Card>
-                <CardHeader className="p-2 pt-0 md:p-4">
-                  <CardTitle className="font-headline">Need Help?</CardTitle>
-                  <CardDescription>
-                    Contact our support team for any questions.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="p-2 pt-0 md:p-4 md:pt-0">
-                  <Button size="sm" className="w-full">
-                    Contact Support
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
+            
           </div>
         </div>
         <div className="flex flex-col">
@@ -101,21 +87,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <div className="p-4">
                     {isClient && <MainNav isCollapsed={false} />}
                 </div>
-                <div className="mt-auto p-4 border-t">
-                  <Card>
-                    <CardHeader className="p-2 pt-0 md:p-4">
-                      <CardTitle className="font-headline">Need Help?</CardTitle>
-                      <CardDescription>
-                        Contact our support team for any questions.
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="p-2 pt-0 md:p-4 md:pt-0">
-                      <Button size="sm" className="w-full">
-                        Contact Support
-                      </Button>
-                    </CardContent>
-                  </Card>
-                </div>
+                
               </SheetContent>
             </Sheet>
             <div className="w-full flex-1">
@@ -125,7 +97,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   <Input
                     type="search"
                     placeholder="Search anything..."
-                    className="w-full appearance-none bg-background pl-8 shadow-none md:w-2/3 lg:w-1/3"
+                    className="w-null appearance-none bg-background pl-8 shadow-none md:w-2/3 lg:w-1/3"
                   />
                 </div>
               </form>
