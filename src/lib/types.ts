@@ -40,6 +40,4 @@ export type UserProfile = {
   age: number | null;
   gender: string;
   currentClass: string;
-  academicInterests: string;
-  careerGoals: string;
 };

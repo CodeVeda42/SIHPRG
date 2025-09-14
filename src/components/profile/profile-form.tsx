@@ -21,7 +21,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import type { UserProfile } from '@/lib/types';
 
@@ -30,17 +29,13 @@ const profileSchema = z.object({
   age: z.coerce.number().min(10, { message: 'Age must be at least 10.' }).max(100).nullable(),
   gender: z.string().min(1, { message: 'Please select a gender.' }),
   currentClass: z.string().min(1, { message: 'Please select your class.' }),
-  academicInterests: z.string().min(10, { message: 'Interests must be at least 10 characters.' }),
-  careerGoals: z.string().min(10, { message: 'Goals must be at least 10 characters.' }),
 });
 
-const defaultProfile: UserProfile = {
+const defaultProfile: Omit<UserProfile, 'academicInterests' | 'careerGoals'> = {
   name: 'John Doe',
   age: 17,
   gender: 'Male',
   currentClass: 'Class 12',
-  academicInterests: 'Physics, Artificial Intelligence, and Robotics',
-  careerGoals: 'To become a machine learning engineer at a top tech company.',
 };
 
 export function ProfileForm() {
@@ -52,8 +47,6 @@ export function ProfileForm() {
       age: null,
       gender: '',
       currentClass: '',
-      academicInterests: '',
-      careerGoals: '',
     },
   });
 
@@ -146,34 +139,6 @@ export function ProfileForm() {
                   <SelectItem value="Graduate">Graduate</SelectItem>
                 </SelectContent>
               </Select>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="academicInterests"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Academic Interests</FormLabel>
-              <FormControl>
-                <Textarea placeholder="e.g., Quantum Physics, Creative Writing" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="careerGoals"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Career Goals</FormLabel>
-              <FormControl>
-                <Textarea placeholder="e.g., Become a data scientist, start a non-profit" {...field} />
-              </FormControl>
               <FormMessage />
             </FormItem>
           )}
