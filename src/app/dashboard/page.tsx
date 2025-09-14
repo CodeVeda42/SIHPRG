@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import {
   Card,
@@ -100,7 +101,7 @@ export default function DashboardPage() {
           ))}
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-1">
           <Card>
             <CardHeader>
               <CardTitle className="font-headline">Upcoming Deadlines</CardTitle>
@@ -124,25 +125,6 @@ export default function DashboardPage() {
               </div>
               <Button variant="outline" className="mt-6 w-full" asChild>
                 <Link href="/timeline">View Full Timeline</Link>
-              </Button>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline">Your Profile</CardTitle>
-              <CardDescription>
-                Keep your information updated for the best recommendations.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="text-center">
-              <div className="flex justify-center mb-4">
-                <User className="h-16 w-16 text-muted-foreground" />
-              </div>
-              <p className="text-sm text-muted-foreground mb-4">
-                Completing your profile helps our AI provide more accurate guidance.
-              </p>
-              <Button className="w-full" asChild>
-                <Link href="/profile">Go to Profile</Link>
               </Button>
             </CardContent>
           </Card>
