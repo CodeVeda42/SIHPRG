@@ -145,7 +145,7 @@ export const timelineEvents: TimelineEvent[] = [
 export const roadmaps: Roadmap[] = [
     {
         id: 1,
-        course: "B.Sc (Computer Science)",
+        course: "B.Tech (Computer Science)",
         careerOptions: [
             { title: "Software Developer", type: "Private Sector", avgSalary: "₹6-12 LPA" },
             { title: "Systems Analyst in Govt. Depts.", type: "Government Job", avgSalary: "₹5-9 LPA" },
